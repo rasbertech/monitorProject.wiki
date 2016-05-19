@@ -34,7 +34,7 @@ GET /api/proj/{projId}
   			"id" : 32,
   			"name"	: "东方之门站附属结构B区",
   			"description" : "位于xxxxx",
-  			"createDate" : 1463560345123(精确到毫秒),
+  			"createDate" : 1463560345123,
   			"pid" : 1,
   			"isLeaf" : 1,
   		   },
