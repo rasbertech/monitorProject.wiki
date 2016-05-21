@@ -1,3 +1,5 @@
+# API文档
+
 ## 一.工程
 ### 1. 创建工程
 
@@ -140,5 +142,114 @@ or
 {
   "errcode": 1003,
   "errmsg" : "工程结构异常",
+}
+```
+
+## 二.测点
+### 1. 创建测点
+
+```http
+POST /api/measurePoints
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| pointNo      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+| projId        | Int      |	true    |       所属分区id|
+| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "id" : 2,
+}
+```
+
+### 2. 获取测点
+```http
+GET /api/measurePoints/{id}
+```
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"id" : 2,
+  			"pointNo"	: "ZQS1",
+  			"description" : "围护桩顶",
+  			"createDate" : 1463560345123,
+  			"projId" : 32,
+  			"type" : 1,
+  		   },
+}
+```
+
+### 3. 修改测点
+```http
+PUT /api/measurePoints/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| pointNo      	| String	|	false    |          名称  |
+| description   | String   |	false    |           描述 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 4. 删除测点
+```http
+DELETE /api/measurePoints/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| pointNo      	| String	|	false    |          名称  |
+| description   | String   |	false    |           描述 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 5. 获取测点列表
+```http
+GET /api/measurePoints
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |          所属分区id  |
+| type   | Int   |	true    |     测点类型（1.沉降;2.水平) |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+		measurePoints:[
+			{
+				"id" : 2,
+	  			"pointNo"	: "ZQS1",
+	  			"description" : "围护桩顶",
+	  			"createDate" : 1463560345123,
+	  			"projId" : 32,
+	  			"type" : 1,
+				],
+			 },
+			 ...
+		],
+    },
 }
 ```
