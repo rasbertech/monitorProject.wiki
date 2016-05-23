@@ -24,7 +24,7 @@ POST /api/proj
 
 ### 2. 获取工程
 ```http
-GET /api/proj/{projId}
+GET /api/proj/{id}
 ```
 
  response:
@@ -108,7 +108,7 @@ GET /api/proj/tree
 {
   "errcode": 0,
   "data" : {
-		"projTree":[
+		projTree:[
 			{
 			  "id" : 1,
 			  "name" : "星港街隧道工程二标",
@@ -165,6 +165,28 @@ POST /api/measurePoints
 {
   "errcode": 0,
   "id" : 2,
+}
+```
+
+### 2. 批量创建测点
+
+```http
+POST /api/measurePoints/addBatch
+```
+上传一个数组，以下是每个item的参数
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| pointNo      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+| projId        | Int      |	true    |       所属分区id|
+| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+
+ response:
+
+```js
+{
+  "errcode": 0,
 }
 ```
 
@@ -230,7 +252,7 @@ GET /api/measurePoints
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | projId      	| Int	|	true    |          所属分区id  |
-| type   | Int   |	true    |     测点类型（1.沉降;2.水平) |
+| type   | Int   |	true    |     测点类型（1.沉降;2.水平位移) |
 
  response:
 
