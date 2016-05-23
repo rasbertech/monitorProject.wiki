@@ -232,11 +232,6 @@ PUT /api/measurePoints/{id}
 ```http
 DELETE /api/measurePoints/{id}
 ```
-| param  | type  | required |  description |
-|:------------- |:--------:|:------:| -------------:|
-| pointNo      	| String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
-
  response:
 
 ```js
