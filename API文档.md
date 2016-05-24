@@ -173,14 +173,15 @@ POST /api/measurePoints
 ```http
 POST /api/measurePoints/addBatch
 ```
-上传一个数组，以下是每个item的参数
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| pointNo      	| String	|	true    |          名称  |
-| description   | String   |	true    |           描述 |
 | projId        | Int      |	true    |       所属分区id|
 | type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| data          | Array      |	true    | 以下是每个item的参数|
+| pointNo      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+
 
  response:
 
