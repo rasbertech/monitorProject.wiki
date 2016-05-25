@@ -188,6 +188,9 @@ POST /api/measurePoints/addBatch
 ```js
 {
   "errcode": 0,
+  "data" : {
+        ids:[2,3,4,...],
+  }
 }
 ```
 
