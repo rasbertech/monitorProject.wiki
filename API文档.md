@@ -321,6 +321,7 @@ GET /api/sedimentations
 			{
 			  "id" : 1,
 			  "pointNo" : "ZQS1",
+                          "measurePointId" : 31,
 			  "currentValue" : 121.1123,
 			  "previousValue" : 121.2321,
 			  "firstValue" : 121.4311,
