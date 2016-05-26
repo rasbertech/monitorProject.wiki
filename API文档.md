@@ -275,7 +275,7 @@ GET /api/measurePoints
 }
 ```
 
-## 二.沉降
+## 三.沉降
 ### 1. 批量添加、覆盖沉降数据
 
 ```http
@@ -340,6 +340,83 @@ PUT /api/sedimentations/{id}
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | hightValue   | Float   |	true    |           沉降数值 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+## 四.水平位移
+### 1. 批量添加、覆盖水平位移数据
+
+```http
+POST /api/shifting
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| projId        | Int      |	true    |       所属分区id|
+| dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
+| data| Array	|	true    |          以下是每个item的参数  |
+| measurePointId| Int	|	true    |          所属测点id  |
+| xValue   | Float   |	true    |           x数值 |
+| yValue   | Float   |	true    |           y数值 |
+
+response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+        ids:[2,3,4,...],
+  }
+}
+```
+
+### 2. 获取水平位移数据
+```http
+GET /api/shifting
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |          所属分区id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			items:[
+			{
+			  "id" : 1,
+			  "pointNo" : "ZQS1",
+			  "measurePointId" : 31,
+			  "currentXValue" : 121.1123,
+			  "previousXValue" : 121.2321,
+			  "firstXValue" : 121.4311,
+			  "currentYValue" : 121.1123,
+			  "previousYValue" : 121.2321,
+			  "firstYValue" : 121.4311,
+			  "description" : "护栏",
+			 },
+			 ...
+		],
+   },
+}
+```
+
+### 3. 修改水平位移数据
+```http
+PUT /api/shifting/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| xValue   | Float   |	true    |           x数值 |
+| yValue   | Float   |	true    |           y数值 |
 
  response:
 
