@@ -283,10 +283,12 @@ POST /api/sedimentations
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 | projId        | Int      |	true    |       所属分区id|
 | dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
 | data| Array	|	true    |          以下是每个item的参数  |
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
 | hightValue   | Float   |	true    |           沉降数值 |
 
@@ -356,10 +358,12 @@ POST /api/shifting
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 | projId        | Int      |	true    |       所属分区id|
 | dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
 | data| Array	|	true    |          以下是每个item的参数  |
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
 | xValue   | Float   |	true    |           x数值 |
 | yValue   | Float   |	true    |           y数值 |
