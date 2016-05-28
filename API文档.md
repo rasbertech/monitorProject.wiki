@@ -399,12 +399,12 @@ GET /api/shifting
 			  "id" : 1,
 			  "pointNo" : "ZQS1",
 			  "measurePointId" : 31,
-			  "currentXValue" : 121.1123,
-			  "previousXValue" : 121.2321,
-			  "firstXValue" : 121.4311,
-			  "currentYValue" : 121.1123,
-			  "previousYValue" : 121.2321,
-			  "firstYValue" : 121.4311,
+			  "currentNorthValue" : 121.1123,
+			  "currentEastValue" : 121.2321,
+			  "previousNorthValue" : 121.4311,
+			  "previousEastValue" : 121.1123,
+			  "firstNorthValue" : 121.2321,
+			  "firstEastValue" : 121.4311,
 			  "description" : "护栏",
 			 },
 			 ...
@@ -419,8 +419,8 @@ PUT /api/shifting/{id}
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| xValue   | Float   |	true    |           x数值 |
-| yValue   | Float   |	true    |           y数值 |
+| eastValue   | Float   |	true    |           东西向数值 |
+| northValue   | Float   |	true    |           南北向数值 |
 
  response:
 
