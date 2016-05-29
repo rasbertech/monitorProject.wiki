@@ -291,7 +291,7 @@ GET /api/measurePoints/measureDate
 {
   "errcode": 0,
   "dateString" : "2016-05-29",
-  "firstDateString" : "2016-05-01"(空为当前无测量数据),
+  “firstDateString" : "2016-05-01"(空为当前无测量数据),
 }
 ```
 
@@ -458,4 +458,6 @@ GET /page/exportExcel
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | projId      	| Int	|	true    |          所属分区id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
 
