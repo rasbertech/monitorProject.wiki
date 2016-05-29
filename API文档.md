@@ -1,5 +1,7 @@
 # API文档
 
+BaseURL: http://123.56.75.4
+
 ## 一.工程
 ### 1. 创建工程
 
@@ -275,6 +277,24 @@ GET /api/measurePoints
 }
 ```
 
+### 6. 获取测点开始时间及当前时间
+```http
+GET /api/measurePoints/measureDate
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |          所属分区id  |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "dateString" : "2016-05-29",
+  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+}
+```
+
 ## 三.沉降
 ### 1. 批量添加、覆盖沉降数据
 
@@ -429,4 +449,13 @@ PUT /api/shifting/{id}
   "errcode": 0,
 }
 ```
+
+## 四.数据excel导出
+```http
+GET /page/exportExcel
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |          所属分区id  |
 
