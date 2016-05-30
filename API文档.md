@@ -383,8 +383,8 @@ POST /api/shifting
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
-| xValue   | Float   |	true    |           x数值 |
-| yValue   | Float   |	true    |           y数值 |
+| eastValue   | Float   |	true    |           E |
+| northValue   | Float   |	true    |           N |
 
 response:
 
@@ -457,5 +457,4 @@ GET /page/exportExcel
 |:------------- |:--------:|:------:| -------------:|
 | projId      	| Int	|	true    |          所属分区id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
-
 
