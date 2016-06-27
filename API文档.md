@@ -60,6 +60,7 @@ PUT /api/proj/{projId}
 | name      	   | String	|	false    |          名称  |
 | description   | String   |	false    |           描述 |
 | pid           | Int      |	false    |       父工程id |
+| id           | Int      |	false    |       工程id |
  response:
 
 ```js
