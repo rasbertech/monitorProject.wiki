@@ -225,7 +225,7 @@ GET /api/monitorItems
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
+| projId      	| Int	|	true    |          所属工程id  |
 
 
  response:
@@ -322,6 +322,34 @@ DELETE /api/monitorSheets/{id}
 }
 ```
 
+### 5. 获取监测表单列表
+```http
+GET /api/monitorSheets
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mItemId      	| Int	|	true    |          所属监测项id  |
+
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+		monitorItems:[
+			{
+				"id" : 2,
+	  			"name"	: "轨道保护",
+	  			"description" : "就是轨道保护",
+	  			"createDate" : 1463560345123,
+	  			"projId" : 32,
+			 },
+			 ...
+		],
+    },
+}
+```
 ## 四.监测分区
 ### 1. 创建监测分区
 
