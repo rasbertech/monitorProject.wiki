@@ -109,8 +109,7 @@ GET /api/proj/tree
 ```js
 {
   "errcode": 0,
-  "data" : {
-		projTree:[
+  "data" : [
 			{
 			  "id" : 1,
 			  "name" : "星港街隧道工程二标",
@@ -134,7 +133,6 @@ GET /api/proj/tree
 			 },
 			 ...
 		],
-    },
 }
 ```
 
@@ -233,8 +231,7 @@ GET /api/monitorItems
 ```js
 {
   "errcode": 0,
-  "data" : {
-		monitorItems:[
+  "data" : [
 			{
 				"id" : 2,
 	  			"name"	: "轨道保护",
@@ -244,7 +241,6 @@ GET /api/monitorItems
 			 },
 			 ...
 		],
-    },
 }
 ```
 
@@ -336,18 +332,17 @@ GET /api/monitorSheets
 ```js
 {
   "errcode": 0,
-  "data" : {
-		monitorItems:[
+  "data" : [
 			{
-				"id" : 2,
-	  			"name"	: "轨道保护",
-	  			"description" : "就是轨道保护",
-	  			"createDate" : 1463560345123,
-	  			"projId" : 32,
+			"id" : 2,
+  			"name"	: "沉降",
+  			"description" : "就是沉降啊",
+  			"createDate" : 1463560345123,
+  			"mItemId" : 32,
+  			"type" : 1,
 			 },
 			 ...
 		],
-    },
 }
 ```
 ## 四.监测分区
@@ -541,8 +536,7 @@ GET /api/measurePoints
 ```js
 {
   "errcode": 0,
-  "data" : {
-		measurePoints:[
+  "data" : [
 			{
 				"id" : 2,
 	  			"pointNo"	: "ZQS1",
@@ -554,7 +548,6 @@ GET /api/measurePoints
 			 },
 			 ...
 		],
-    },
 }
 ```
 
@@ -619,8 +612,7 @@ GET /api/sedimentations
 ```js
 {
   "errcode": 0,
-  "data" : {
-  			items:[
+  "data" : [
 			{
 			  "id" : 1,
 			  "pointNo" : "ZQS1",
@@ -632,7 +624,6 @@ GET /api/sedimentations
 			 },
 			 ...
 		],
-   },
 }
 ```
 
@@ -674,9 +665,7 @@ response:
 ```js
 {
   "errcode": 0,
-  "data" : {
-        ids:[2,3,4,...],
-  }
+  "data" : [2,3,4,...],
 }
 ```
 
@@ -694,8 +683,7 @@ GET /api/shifting
 ```js
 {
   "errcode": 0,
-  "data" : {
-  			items:[
+  "data" : [
 			{
 			  "id" : 1,
 			  "pointNo" : "ZQS1",
@@ -710,7 +698,6 @@ GET /api/shifting
 			 },
 			 ...
 		],
-   },
 }
 ```
 
