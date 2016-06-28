@@ -1,5 +1,7 @@
 # API文档
 
+BaseURL: http://123.56.75.4
+
 ## 一.工程
 ### 1. 创建工程
 
@@ -60,7 +62,6 @@ PUT /api/proj/{projId}
 | name      	   | String	|	false    |          名称  |
 | description   | String   |	false    |           描述 |
 | pid           | Int      |	false    |       父工程id |
-| id           | Int      |	false    |       工程id |
  response:
 
 ```js
@@ -118,13 +119,13 @@ GET /api/proj/tree
 			  "subProjs" : [
 						{
 							"id" : 32,
-							"name" : "东方之门站附属结构B区",
+							"name" : "东方之门站附属结构1",
 							"description" : "位于xxxxx",
 							"createDate" : 1463560345123,
 						},
 						{
 							"id" : 33,
-							"name" : "东方之门站附属结构C区",
+							"name" : "东方之门站附属结构2",
 							"description" : "位于xxxxx",
 							"createDate" : 1463560345123,
 						},	
@@ -146,7 +147,255 @@ or
 }
 ```
 
-## 二.测点
+## 二.监测项
+### 1. 创建监测项
+
+```http
+POST /api/monitorItem
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name        	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+| projId        | Int      |	true    |       所属工程id|
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "id" : 2,
+}
+```
+
+
+### 2. 获取监测项
+```http
+GET /api/monitorItems/{id}
+```
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"id" : 2,
+  			"name"	: "轨道保护",
+  			"description" : "就是轨道保护",
+  			"createDate" : 1463560345123,
+  			"projId" : 32,
+  		   },
+}
+```
+
+### 3. 修改监测项
+```http
+PUT /api/monitorItems/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name      	| String	|	false    |          名称  |
+| description   | String   |	false    |           描述 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 4. 删除监测项
+```http
+DELETE /api/monitorItems/{id}
+```
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 5. 获取监测项列表
+```http
+GET /api/monitorItems
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |          所属分区id  |
+
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+		monitorItems:[
+			{
+				"id" : 2,
+	  			"name"	: "轨道保护",
+	  			"description" : "就是轨道保护",
+	  			"createDate" : 1463560345123,
+	  			"projId" : 32,
+			 },
+			 ...
+		],
+    },
+}
+```
+
+## 三.监测表单
+### 1. 创建监测表单
+
+```http
+POST /api/monitorSheet
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name        	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+| mItemId        | Int      |	true    |       所属监测项id|
+| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "id" : 2,
+}
+```
+
+
+### 2. 获取监测表单
+```http
+GET /api/monitorSheets/{id}
+```
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"id" : 2,
+  			"name"	: "沉降",
+  			"description" : "就是沉降啊",
+  			"createDate" : 1463560345123,
+  			"mItemId" : 32,
+  			"type" : 1,
+  		   },
+}
+```
+
+### 3. 修改监测表单
+```http
+PUT /api/monitorSheets/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name      	| String	|	false    |          名称  |
+| description   | String   |	false    |           描述 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 4. 删除监测表单
+```http
+DELETE /api/monitorSheets/{id}
+```
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+## 四.监测分区
+### 1. 创建监测分区
+
+```http
+POST /api/monitorArea
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name        	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
+| mSheetId        | Int      |	true    |       所属监测表单id|
+| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "id" : 2,
+}
+```
+
+
+### 2. 获取监测分区
+```http
+GET /api/monitorArea/{id}
+```
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"id" : 2,
+  			"name"	: "沉降分区A",
+  			"description" : "就是沉降分区A啊",
+  			"createDate" : 1463560345123,
+  			"mSheetId" : 32,
+  		   },
+}
+```
+
+### 3. 修改监测分区
+```http
+PUT /api/monitorArea/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| name      	| String	|	false    |          名称  |
+| description   | String   |	false    |           描述 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 4. 删除监测分区
+```http
+DELETE /api/monitorArea/{id}
+```
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+## 五.测点
 ### 1. 创建测点
 
 ```http
@@ -157,8 +406,10 @@ POST /api/measurePoints
 |:------------- |:--------:|:------:| -------------:|
 | pointNo      	| String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
-| projId        | Int      |	true    |       所属分区id|
+| areaId        | Int      |	true    |       所属分区id|
 | type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| mSheetId        | Int      |	true    |       所属监测表单id|
+
 
  response:
 
@@ -177,11 +428,13 @@ POST /api/measurePoints/addBatch
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId        | Int      |	true    |       所属分区id|
+| mSheetId        | Int      |	true    |       所属监测表单id|
 | type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 | data          | Array      |	true    | 以下是每个item的参数|
 | pointNo      	| String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
+| areaId        | Int      |	true    |       所属分区id|
+
 
 
  response:
@@ -210,7 +463,8 @@ GET /api/measurePoints/{id}
   			"pointNo"	: "ZQS1",
   			"description" : "围护桩顶",
   			"createDate" : 1463560345123,
-  			"projId" : 32,
+  			"mSheetId" : 32,
+  			"areaId" : 32,
   			"type" : 1,
   		   },
 }
@@ -251,8 +505,8 @@ GET /api/measurePoints
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
-| type   | Int   |	true    |     测点类型（1.沉降;2.水平位移) |
+| mSheetId      	| Int	|	true    |          所属分区id  |
+
 
  response:
 
@@ -266,7 +520,7 @@ GET /api/measurePoints
 	  			"pointNo"	: "ZQS1",
 	  			"description" : "围护桩顶",
 	  			"createDate" : 1463560345123,
-	  			"projId" : 32,
+	  			"mSheetId" : 32,
 	  			"type" : 1,
 				],
 			 },
@@ -384,8 +638,8 @@ POST /api/shifting
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
-| eastValue   | Float   |	true    |           E |
-| northValue   | Float   |	true    |           N |
+| xValue   | Float   |	true    |           x数值 |
+| yValue   | Float   |	true    |           y数值 |
 
 response:
 
@@ -458,4 +712,5 @@ GET /page/exportExcel
 |:------------- |:--------:|:------:| -------------:|
 | projId      	| Int	|	true    |          所属分区id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
 
