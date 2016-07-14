@@ -1,6 +1,7 @@
 # API文档
 
 BaseURL: http://123.56.75.4
+测试URL: http://123.56.75.4:8000
 
 ## 一.工程
 ### 1. 创建工程
@@ -13,14 +14,14 @@ POST /api/proj
 |:------------- |:--------:|:------:| -------------:|
 | name      	   | String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
-| pid           | Int      |	false    |       父工程id |
+| pid           | Int      |	true    |       父工程id.无父工程时pid为0 |
 
  response:
 
 ```js
 {
   "errcode": 0,
-  "projId" : 32,
+  "id" : 32,
 }
 ```
 
@@ -40,7 +41,6 @@ GET /api/proj/{id}
   			"description" : "位于xxxxx",
   			"createDate" : 1463560345123,
   			"pid" : 1,
-  			"isLeaf" : 1,
   		   },
 }
 ```
@@ -55,13 +55,13 @@ or
 ```
 ### 3. 修改工程
 ```http
-PUT /api/proj/{projId}
+PUT /api/proj
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| name      	   | String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
-| pid           | Int      |	false    |       父工程id |
+| id            | Int      |	true    |         工程id |
+| name      	   | String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
  response:
 
 ```js
@@ -121,12 +121,14 @@ GET /api/proj/tree
 							"name" : "东方之门站附属结构1",
 							"description" : "位于xxxxx",
 							"createDate" : 1463560345123,
+							"subProjs" : null
 						},
 						{
 							"id" : 33,
 							"name" : "东方之门站附属结构2",
 							"description" : "位于xxxxx",
 							"createDate" : 1463560345123,
+							"subProjs" : null
 						},	
 						...
 				],
@@ -149,7 +151,7 @@ or
 ### 1. 创建监测项
 
 ```http
-POST /api/monitorItem
+POST /api/monitorItems
 ```
 
 | param  | type  | required |  description |
@@ -190,12 +192,13 @@ GET /api/monitorItems/{id}
 
 ### 3. 修改监测项
 ```http
-PUT /api/monitorItems/{id}
+PUT /api/monitorItems
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| name      	| String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
+| id            | Int      |	true    |         检测项id |
+| name      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
 
  response:
 
@@ -291,12 +294,13 @@ GET /api/monitorSheets/{id}
 
 ### 3. 修改监测表单
 ```http
-PUT /api/monitorSheets/{id}
+PUT /api/monitorSheets
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| name      	| String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
+| id            | Int      |	true    |         检测表单id |
+| name      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
 
  response:
 
@@ -357,7 +361,6 @@ POST /api/monitorArea
 | name        	| String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
 | mSheetId        | Int      |	true    |       所属监测表单id|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 
  response:
 
@@ -391,12 +394,13 @@ GET /api/monitorArea/{id}
 
 ### 3. 修改监测分区
 ```http
-PUT /api/monitorArea/{id}
+PUT /api/monitorArea
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| name      	| String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
+| id            | Int      |	true    |         监测分区id |
+| name      	| String	|	true    |          名称  |
+| description   | String   |	true    |           描述 |
 
  response:
 
@@ -418,6 +422,33 @@ DELETE /api/monitorArea/{id}
 }
 ```
 
+### 5. 获取监测分区列表
+```http
+GET /api/monitorArea
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId      	| Int	|	true    |          所属监测表单id  |
+
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : [
+			{
+  			"id" : 2,
+  			"name"	: "沉降分区A",
+  			"description" : "就是沉降分区A啊",
+  			"createDate" : 1463560345123,
+  			"mSheetId" : 32,
+  		   },
+			 ...
+		],
+}
+```
+
 ## 五.测点
 ### 1. 创建测点
 
@@ -427,9 +458,9 @@ POST /api/measurePoints
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| pointNo      	| String	|	true    |          名称  |
+| pointNo      	| String	|	true    |          测点编号  |
 | description   | String   |	true    |           描述 |
-| areaId        | Int      |	true    |       所属分区id|
+| mAreaId        | Int      |	true    |       所属分区id, 无所属分区，areaId为0|
 | type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 | mSheetId        | Int      |	true    |       所属监测表单id|
 
@@ -454,9 +485,9 @@ POST /api/measurePoints/addBatch
 | mSheetId        | Int      |	true    |       所属监测表单id|
 | type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
 | data          | Array      |	true    | 以下是每个item的参数|
-| pointNo      	| String	|	true    |          名称  |
+| pointNo      	| String	|	true    |          测点编号  |
 | description   | String   |	true    |           描述 |
-| areaId        | Int      |	true    |       所属分区id|
+| mAreaId        | Int      |	true    |       所属分区id|
 
 
 
@@ -465,9 +496,7 @@ POST /api/measurePoints/addBatch
 ```js
 {
   "errcode": 0,
-  "data" : {
-        ids:[2,3,4,...],
-  }
+  "data" : [2,3,4,...],
 }
 ```
 
@@ -487,7 +516,7 @@ GET /api/measurePoints/{id}
   			"description" : "围护桩顶",
   			"createDate" : 1463560345123,
   			"mSheetId" : 32,
-  			"areaId" : 32,
+  			"mAreaId" : 32,
   			"type" : 1,
   		   },
 }
@@ -495,12 +524,16 @@ GET /api/measurePoints/{id}
 
 ### 3. 修改测点
 ```http
-PUT /api/measurePoints/{id}
+PUT /api/measurePoints
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| pointNo      	| String	|	false    |          名称  |
-| description   | String   |	false    |           描述 |
+| id            | Int      |	true    |         测点id |
+| pointNo      	| String	|	true    |          测点编号  |
+| description   | String   |	true    |           描述 |
+| mAreaId        | Int      |	true    |       所属分区id|
+
+
 
  response:
 
@@ -543,6 +576,7 @@ GET /api/measurePoints
 	  			"description" : "围护桩顶",
 	  			"createDate" : 1463560345123,
 	  			"mSheetId" : 32,
+	  			"mAreaId" : 32,
 	  			"type" : 1,
 				],
 			 },
@@ -551,7 +585,7 @@ GET /api/measurePoints
 }
 ```
 
-### 6. 获取测点开始时间及当前时间
+### 6. 获取测量开始时间及当前时间
 ```http
 GET /api/measurePoints/measureDate
 ```
@@ -727,5 +761,3 @@ GET /page/exportExcel
 |:------------- |:--------:|:------:| -------------:|
 | projId      	| Int	|	true    |          所属分区id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
-
-
