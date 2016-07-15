@@ -585,13 +585,13 @@ GET /api/measurePoints
 }
 ```
 
-### 6. 获取测量开始时间及当前时间
+### 6. 获取工程测量开始时间及当前时间
 ```http
-GET /api/measurePoints/measureDate
+GET /api/measurePoints/projMeasureDate
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
+| projId      	| Int	|	true    |          工程id  |
 
  response:
 
@@ -603,6 +603,43 @@ GET /api/measurePoints/measureDate
 }
 ```
 
+### 7. 获取监测项测量开始时间及当前时间
+```http
+GET /api/measurePoints/mItemMeasureDate
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mItemId      	| Int	|	true    |          监测项id  |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "dateString" : "2016-05-29",
+  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+}
+```
+
+### 8. 获取监测表单测量开始时间及当前时间
+```http
+GET /api/measurePoints/mSheetMeasureDate
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetid      	| Int	|	true    |          监测表单id  |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "dateString" : "2016-05-29",
+  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+}
+```
+
+
 ## 三.沉降
 ### 1. 批量添加、覆盖沉降数据
 
@@ -611,14 +648,14 @@ POST /api/sedimentations
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId        | Int      |	true    |       所属分区id|
+| mSheetId        | Int      |	true    |       所属表单id|
 | dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
 | data| Array	|	true    |          以下是每个item的参数  |
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
-| hightValue   | Float   |	true    |           沉降数值 |
+| heightValue   | Float   |	true    |           沉降数值 |
 
 
 response:
@@ -626,9 +663,7 @@ response:
 ```js
 {
   "errcode": 0,
-  "data" : {
-        ids:[2,3,4,...],
-  }
+  "data" : [2,3,4,...],
 }
 ```
 
@@ -638,7 +673,7 @@ GET /api/sedimentations
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
+| mSheetId      	| Int	|	true    |          所属监测表单id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
 
  response:
@@ -646,18 +681,36 @@ GET /api/sedimentations
 ```js
 {
   "errcode": 0,
-  "data" : [
-			{
-			  "id" : 1,
-			  "pointNo" : "ZQS1",
-			  "measurePointId" : 31,
-			  "currentValue" : 121.1123,
-			  "previousValue" : 121.2321,
-			  "firstValue" : 121.4311,
-			  "description" : "护栏",
-			 },
-			 ...
-		],
+  "data" : {
+  			"title" : "工程名",
+  			"subTitle" : "子工程名",
+  			"currentIssue" : 3,
+  			"previousIssue" : 2,
+  			"dateString" : "2016-07-15",
+  			"previousDateString" : "2016-07-14",
+  			"firstDateString" : "2016-07-12",
+  			"area" : [
+  				{
+				  "id" : 4,
+				  "name" : "分区1",
+				  "description" : "这是分区1",
+				 },
+				 ...
+  			],
+  			"items" : [
+	  			{
+				  "id" : 1,
+				  "pointNo" : "ZQS1",
+				  "measurePointId" : 31,
+				  "mAreaId" : 4,
+				  "currentValue" : 121.1123,
+				  "previousValue" : 121.2321,
+				  "firstValue" : 121.4311,
+				  "description" : "护栏",
+				 },
+				 ...
+  			],
+	}
 }
 ```
 
