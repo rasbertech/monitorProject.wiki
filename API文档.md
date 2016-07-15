@@ -349,6 +349,7 @@ GET /api/monitorSheets
 		],
 }
 ```
+
 ## 四.监测分区
 ### 1. 创建监测分区
 
@@ -585,9 +586,11 @@ GET /api/measurePoints
 }
 ```
 
-### 6. 获取工程测量开始时间及当前时间
+
+## 六.测量开始时间
+### 1. 获取工程测量开始时间及当前时间
 ```http
-GET /api/measurePoints/projMeasureDate
+GET /api/monitorDate/proj
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
@@ -603,9 +606,9 @@ GET /api/measurePoints/projMeasureDate
 }
 ```
 
-### 7. 获取监测项测量开始时间及当前时间
+### 2. 获取监测项测量开始时间及当前时间
 ```http
-GET /api/measurePoints/mItemMeasureDate
+GET /api/monitorDate/mItem
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
@@ -621,13 +624,13 @@ GET /api/measurePoints/mItemMeasureDate
 }
 ```
 
-### 8. 获取监测表单测量开始时间及当前时间
+### 3. 获取监测表单测量开始时间及当前时间
 ```http
-GET /api/measurePoints/mSheetMeasureDate
+GET /api/monitorDate/mSheet
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| mSheetid      	| Int	|	true    |          监测表单id  |
+| mSheetId      	| Int	|	true    |          监测表单id  |
 
  response:
 
@@ -639,8 +642,7 @@ GET /api/measurePoints/mSheetMeasureDate
 }
 ```
 
-
-## 三.沉降
+## 七.沉降
 ### 1. 批量添加、覆盖沉降数据
 
 ```http
@@ -729,7 +731,7 @@ PUT /api/sedimentations/{id}
   "errcode": 0,
 }
 ```
-## 四.水平位移
+## 八.水平位移
 ### 1. 批量添加、覆盖水平位移数据
 
 ```http
@@ -737,15 +739,15 @@ POST /api/shifting
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId        | Int      |	true    |       所属分区id|
+| mSheetId        | Int      |	true    |       所属表单id|
 | dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
 | data| Array	|	true    |          以下是每个item的参数  |
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | measurePointId| Int	|	true    |          所属测点id  |
-| xValue   | Float   |	true    |           x数值 |
-| yValue   | Float   |	true    |           y数值 |
+| northValue   | Float   |	true    |           northValue |
+| eastValue   | Float   |	true    |           eastValue |
 
 response:
 
@@ -762,29 +764,49 @@ GET /api/shifting
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
+| mSheetId        | Int      |	true    |       所属表单id|
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
 
  response:
 
+response:
+
 ```js
 {
   "errcode": 0,
-  "data" : [
-			{
-			  "id" : 1,
-			  "pointNo" : "ZQS1",
-			  "measurePointId" : 31,
-			  "currentNorthValue" : 121.1123,
-			  "currentEastValue" : 121.2321,
-			  "previousNorthValue" : 121.4311,
-			  "previousEastValue" : 121.1123,
-			  "firstNorthValue" : 121.2321,
-			  "firstEastValue" : 121.4311,
-			  "description" : "护栏",
-			 },
-			 ...
-		],
+  "data" : {
+  			"title" : "工程名",
+  			"subTitle" : "子工程名",
+  			"currentIssue" : 3,
+  			"previousIssue" : 2,
+  			"dateString" : "2016-07-15",
+  			"previousDateString" : "2016-07-14",
+  			"firstDateString" : "2016-07-12",
+  			"area" : [
+  				{
+				  "id" : 4,
+				  "name" : "分区1",
+				  "description" : "这是分区1",
+				 },
+				 ...
+  			],
+  			"items" : [
+	  			{
+				  "id" : 1,
+				  "pointNo" : "ZQS1",
+				  "measurePointId" : 31,
+				  "mAreaId" : 4,
+				  "currentNorthValue" : 121.1123,
+			  	  "currentEastValue" : 121.2321,
+			  	  "previousNorthValue" : 121.4311,
+			  	  "previousEastValue" : 121.1123,
+			  	  "firstNorthValue" : 121.2321,
+			  	  "firstEastValue" : 121.4311,
+			  	  "description" : "护栏",
+				 },
+				 ...
+  			],
+	}
 }
 ```
 
@@ -805,12 +827,27 @@ PUT /api/shifting/{id}
 }
 ```
 
-## 四.数据excel导出
+## 九.数据excel导出
+
+
+### 1.工程导出excel
 ```http
-GET /page/exportExcel
+GET /page/exportExcel/proj
 ```
 
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |          所属分区id  |
+| projId      	| Int	|	true    |         工程id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+### 2.工程监测项导出excel
+```http
+GET /page/exportExcel/mItem
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mItemId      	| Int	|	true    |          监测项id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+
