@@ -720,7 +720,7 @@ PUT /api/sedimentations/{id}
 ```
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
-| hightValue   | Float   |	true    |           沉降数值 |
+| heightValue   | Float   |	true    |           沉降数值 |
 
  response:
 
