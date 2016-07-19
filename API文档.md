@@ -601,8 +601,10 @@ GET /api/monitorDate/proj
 ```js
 {
   "errcode": 0,
-  "dateString" : "2016-05-29",
-  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+  "data" : {
+  		"dateString" : "2016-05-29",
+  		"firstDateString" : "2016-05-01"(空为当前无测量数据),
+  }
 }
 ```
 
@@ -619,8 +621,10 @@ GET /api/monitorDate/mItem
 ```js
 {
   "errcode": 0,
-  "dateString" : "2016-05-29",
-  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+  "data" : {
+  		"dateString" : "2016-05-29",
+  		"firstDateString" : "2016-05-01"(空为当前无测量数据),
+  }
 }
 ```
 
@@ -637,8 +641,10 @@ GET /api/monitorDate/mSheet
 ```js
 {
   "errcode": 0,
-  "dateString" : "2016-05-29",
-  “firstDateString" : "2016-05-01"(空为当前无测量数据),
+  "data" : {
+  		"dateString" : "2016-05-29",
+  		"firstDateString" : "2016-05-01"(空为当前无测量数据),
+  }
 }
 ```
 
@@ -849,5 +855,4 @@ GET /page/exportExcel/mItem
 |:------------- |:--------:|:------:| -------------:|
 | mItemId      	| Int	|	true    |          监测项id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
-
 
