@@ -833,7 +833,211 @@ PUT /api/shifting/{id}
 }
 ```
 
-## 九.数据excel导出
+## 九.轴力
+### 1. 批量添加、覆盖轴力数据
+
+```http
+POST /api/axialForces
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId        | Int      |	true    |       所属表单id|
+| dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
+| data| Array	|	true    |          以下是每个item的参数  |
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| measurePointId| Int	|	true    |          所属测点id  |
+| forceValue   | Float   |	true    |           轴力数值 |
+
+
+response:
+
+```js
+{
+  "errcode": 0,
+  "data" : [2,3,4,...],
+}
+```
+
+### 2. 获取轴力数据
+```http
+GET /api/axialForces
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId      	| Int	|	true    |          所属监测表单id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"title" : "工程名",
+  			"subTitle" : "子工程名",
+  			"currentIssue" : 3,
+  			"previousIssue" : 2,
+  			"dateString" : "2016-07-15",
+  			"previousDateString" : "2016-07-14",
+  			"firstDateString" : "2016-07-12",
+  			"area" : [
+  				{
+				  "id" : 4,
+				  "name" : "分区1",
+				  "description" : "这是分区1",
+				 },
+				 ...
+  			],
+  			"items" : [
+	  			{
+				  "id" : 1,
+				  "pointNo" : "ZQS1",
+				  "measurePointId" : 31,
+				  "mAreaId" : 4,
+				  "currentValue" : 121.1123,
+				  "previousValue" : 121.2321,
+				  "firstValue" : 121.4311,
+				  "description" : "护栏",
+				 },
+				 ...
+  			],
+	}
+}
+```
+
+### 3. 修改轴力数据
+```http
+PUT /api/axialForces/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| forceValue   | Float   |	true    |           轴力数值 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+## 十.水位
+### 1. 批量添加、覆盖管口高程数据
+
+```http
+POST /api/defaultWaterLevels
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId        | Int      |	true    |       所属表单id|
+| data| Array	|	true    |          以下是每个item的参数  |
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| measurePointId| Int	|	true    |          所属测点id  |
+| defaultValue   | Float   |	true    |           管口高程数值 |
+
+
+response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+### 2. 批量添加、覆盖水位高程数据
+
+```http
+POST /api/waterLevels
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId        | Int      |	true    |       所属表单id|
+| dateString    | String	|	true    |   数据日期yyyy-MM-dd,例 2016-02-14  |
+| data| Array	|	true    |          以下是每个item的参数  |
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| measurePointId| Int	|	true    |          所属测点id  |
+| levelValue   | Float   |	true    |           水位数值 |
+
+
+response:
+
+```js
+{
+  "errcode": 0,
+  "data" : [2,3,4,...],
+}
+```
+
+### 3. 获取水位高程数据
+```http
+GET /api/waterLevels
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mSheetId      	| Int	|	true    |          所属监测表单id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+ response:
+
+```js
+{
+  "errcode": 0,
+  "data" : {
+  			"title" : "工程名",
+  			"subTitle" : "子工程名",
+  			"currentIssue" : 3,
+  			"previousIssue" : 2,
+  			"dateString" : "2016-07-15",
+  			"previousDateString" : "2016-07-14",
+  			"firstDateString" : "2016-07-12",
+  			"area" : [
+  				{
+				  "id" : 4,
+				  "name" : "分区1",
+				  "description" : "这是分区1",
+				 },
+				 ...
+  			],
+  			"items" : [
+	  			{
+				  "id" : 1,
+				  "pointNo" : "ZQS1",
+				  "measurePointId" : 31,
+				  "mAreaId" : 4,
+				  "currentValue" : 121.1123,
+				  "previousValue" : 121.2321,
+				  "firstValue" : 121.4311,
+				  "description" : "护栏",
+				 },
+				 ...
+  			],
+	}
+}
+```
+
+### 4. 修改水位高程数据
+```http
+PUT /api/waterLevels/{id}
+```
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| levelValue   | Float   |	true    |           水位数值 |
+
+ response:
+
+```js
+{
+  "errcode": 0,
+}
+```
+
+## 十一.数据excel导出
 
 
 ### 1.工程导出excel
@@ -855,4 +1059,5 @@ GET /page/exportExcel/mItem
 |:------------- |:--------:|:------:| -------------:|
 | mItemId      	| Int	|	true    |          监测项id  |
 | dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
 
