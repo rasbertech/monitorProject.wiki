@@ -648,7 +648,32 @@ GET /api/monitorDate/mSheet
 }
 ```
 
-## 七.沉降
+## 七.数据excel导出
+
+
+### 1.工程导出excel
+```http
+GET /page/exportExcel/proj
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| projId      	| Int	|	true    |         工程id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+### 2.工程监测项导出excel
+```http
+GET /page/exportExcel/mItem
+```
+
+| param  | type  | required |  description |
+|:------------- |:--------:|:------:| -------------:|
+| mItemId      	| Int	|	true    |          监测项id  |
+| dateString     | String	|	true |  数据日期，yyyy-MM-dd
+
+
+
+## 八.沉降
 ### 1. 批量添加、覆盖沉降数据
 
 ```http
@@ -737,7 +762,7 @@ PUT /api/sedimentations/{id}
   "errcode": 0,
 }
 ```
-## 八.水平位移
+## 九.水平位移
 ### 1. 批量添加、覆盖水平位移数据
 
 ```http
@@ -833,7 +858,7 @@ PUT /api/shifting/{id}
 }
 ```
 
-## 九.轴力
+## 十.轴力
 ### 1. 批量添加、覆盖轴力数据
 
 ```http
@@ -923,7 +948,7 @@ PUT /api/axialForces/{id}
 }
 ```
 
-## 十.水位
+## 十一.水位
 ### 1. 批量添加、覆盖管口高程数据
 
 ```http
@@ -1036,28 +1061,5 @@ PUT /api/waterLevels/{id}
   "errcode": 0,
 }
 ```
-
-## 十一.数据excel导出
-
-
-### 1.工程导出excel
-```http
-GET /page/exportExcel/proj
-```
-
-| param  | type  | required |  description |
-|:------------- |:--------:|:------:| -------------:|
-| projId      	| Int	|	true    |         工程id  |
-| dateString     | String	|	true |  数据日期，yyyy-MM-dd
-
-### 2.工程监测项导出excel
-```http
-GET /page/exportExcel/mItem
-```
-
-| param  | type  | required |  description |
-|:------------- |:--------:|:------:| -------------:|
-| mItemId      	| Int	|	true    |          监测项id  |
-| dateString     | String	|	true |  数据日期，yyyy-MM-dd
 
 
