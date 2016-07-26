@@ -5,14 +5,15 @@ BaseURL: http://123.56.75.4
 
 - [工程](#proj) 
 - [监测项](#monitorItems) 
-- [监测表单](#三.监测表单) 
-- [监测分区](#四.监测分区) 
-- [测点](#五.测点) 
-- [测量起始时间](#六.测量开始时间) 
-- [数据excel导出](#七.数据excel导出)
-- [沉降](#八.沉降)
-- [水平位移](#九.水平位移)
-- [轴力](#十.轴力)
+- [监测表单](#monitorSheets) 
+- [监测分区](#monitorArea) 
+- [测点](#measurePoints) 
+- [测量起始时间](#monitorDate) 
+- [数据excel导出](#exportExcel)
+- [沉降](#sedimentations)
+- [水平位移](#shifting)
+- [轴力](#axialForces)
+- [水位](#waterLevels)
 
 ## <a name="proj"/>一.工程</a>
 ### 1. 创建工程
@@ -258,11 +259,11 @@ GET /api/monitorItems
 }
 ```
 
-## <a name="三.监测表单"/>三.监测表单</a>
+## <a name="monitorSheets"/>三.监测表单</a>
 ### 1. 创建监测表单
 
 ```http
-POST /api/monitorSheet
+POST /api/monitorSheets
 ```
 
 | param  | type  | required |  description |
@@ -361,7 +362,7 @@ GET /api/monitorSheets
 }
 ```
 
-## <a name="四.监测分区"/>四.监测分区</a>
+## <a name="monitorArea"/>四.监测分区</a>
 ### 1. 创建监测分区
 
 ```http
@@ -461,7 +462,7 @@ GET /api/monitorArea
 }
 ```
 
-## <a name="五.测点"/>五.测点</a>
+## <a name="measurePoints"/>五.测点</a>
 ### 1. 创建测点
 
 ```http
@@ -598,7 +599,7 @@ GET /api/measurePoints
 ```
 
 
-## <a name="六.测量开始时间"/>六.测量开始时间</a>
+## <a name="monitorDate"/>六.测量开始时间</a>
 ### 1. 获取工程测量开始时间及当前时间
 ```http
 GET /api/monitorDate/proj
@@ -659,7 +660,7 @@ GET /api/monitorDate/mSheet
 }
 ```
 
-## <a name="七.数据excel导出"/>七.数据excel导出</a>
+## <a name="exportExcel"/>七.数据excel导出</a>
 ### 1.工程导出excel
 ```http
 GET /page/exportExcel/proj
@@ -682,7 +683,7 @@ GET /page/exportExcel/mItem
 
 
 
-## <a name="八.沉降"/>八.沉降</a>
+## <a name="sedimentations"/>八.沉降</a>
 ### 1. 批量添加、覆盖沉降数据
 
 ```http
@@ -772,7 +773,7 @@ PUT /api/sedimentations/{id}
 }
 ```
 
-## <a name="九.水平位移"/>九.水平位移</a>
+## <a name="shifting"/>九.水平位移</a>
 ### 1. 批量添加、覆盖水平位移数据
 
 ```http
@@ -868,7 +869,7 @@ PUT /api/shifting/{id}
 }
 ```
 
-## <a name="十.轴力"/>十.轴力</a>
+## <a name="axialForces"/>十.轴力</a>
 ### 1. 批量添加、覆盖轴力数据
 
 ```http
@@ -958,7 +959,7 @@ PUT /api/axialForces/{id}
 }
 ```
 
-## <a name="十一.水位"/>十一.水位</a>
+## <a name="waterLevels"/>十一.水位</a>
 ### 1. 批量添加、覆盖管口高程数据
 
 ```http
