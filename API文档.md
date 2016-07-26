@@ -271,7 +271,7 @@ POST /api/monitorSheets
 | name        	| String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
 | mItemId        | Int      |	true    |       所属监测项id|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| type          | Int      |	true    | [测点类型](Installing-MagicalRecord)（1.沉降;2.水平)|
 
  response:
 
