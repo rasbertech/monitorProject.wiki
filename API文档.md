@@ -1,8 +1,6 @@
 # API文档
 
-BaseURL: http://123.56.75.4
-测试URL: http://123.56.75.4:8000
-
+##接口目录
 - [工程](#proj) 
 - [监测项](#monitorItems) 
 - [监测表单](#monitorSheets) 
@@ -271,7 +269,7 @@ POST /api/monitorSheets
 | name        	| String	|	true    |          名称  |
 | description   | String   |	true    |           描述 |
 | mItemId        | Int      |	true    |       所属监测项id|
-| type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平位移;3.轴力;4.水位)|
+| type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平;3.轴力;4.水位)|
 
  response:
 
@@ -474,7 +472,7 @@ POST /api/measurePoints
 | pointNo      	| String	|	true    |          测点编号  |
 | description   | String   |	true    |           描述 |
 | mAreaId        | Int      |	true    |       所属分区id, 无所属分区，areaId为0|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平;3.轴力;4.水位)|
 | mSheetId        | Int      |	true    |       所属监测表单id|
 
 
@@ -496,7 +494,7 @@ POST /api/measurePoints/addBatch
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | mSheetId        | Int      |	true    |       所属监测表单id|
-| type          | Int      |	true    | 测点类型（1.沉降;2.水平)|
+| type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平;3.轴力;4.水位)|
 | data          | Array      |	true    | 以下是每个item的参数|
 | pointNo      	| String	|	true    |          测点编号  |
 | description   | String   |	true    |           描述 |
