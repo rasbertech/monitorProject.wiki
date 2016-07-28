@@ -1,6 +1,6 @@
 # API文档
 
-##接口目录
+###接口目录
 - [工程](#proj) 
 - [监测项](#monitorItems) 
 - [监测表单](#monitorSheets) 
@@ -470,6 +470,7 @@ POST /api/measurePoints
 | param  | type  | required |  description |
 |:------------- |:--------:|:------:| -------------:|
 | pointNo      	| String	|	true    |          测点编号  |
+| pointAlias      	| String	|	true    |          测点号缩写  |
 | description   | String   |	true    |           描述 |
 | mAreaId        | Int      |	true    |       所属分区id, 无所属分区，areaId为0|
 | type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平;3.轴力;4.水位)|
@@ -497,6 +498,7 @@ POST /api/measurePoints/addBatch
 | type          | Int      |	true    | [测点类型](常量及错误代码)（1.沉降;2.水平;3.轴力;4.水位)|
 | data          | Array      |	true    | 以下是每个item的参数|
 | pointNo      	| String	|	true    |          测点编号  |
+| pointAlias      	| String	|	true    |          测点号缩写  |
 | description   | String   |	true    |           描述 |
 | mAreaId        | Int      |	true    |       所属分区id|
 
@@ -524,6 +526,7 @@ GET /api/measurePoints/{id}
   "data" : {
   			"id" : 2,
   			"pointNo"	: "ZQS1",
+  			"pointAlias" "250",
   			"description" : "围护桩顶",
   			"createDate" : 1463560345123,
   			"mSheetId" : 32,
@@ -541,8 +544,10 @@ PUT /api/measurePoints
 |:------------- |:--------:|:------:| -------------:|
 | id            | Int      |	true    |         测点id |
 | pointNo      	| String	|	true    |          测点编号  |
+| pointAlias      	| String	|	true    |          测点号缩写  |
 | description   | String   |	true    |           描述 |
 | mAreaId        | Int      |	true    |       所属分区id|
+
 
 
 
@@ -584,6 +589,7 @@ GET /api/measurePoints
 			{
 				"id" : 2,
 	  			"pointNo"	: "ZQS1",
+	  			"pointAlias" "250",
 	  			"description" : "围护桩顶",
 	  			"createDate" : 1463560345123,
 	  			"mSheetId" : 32,
@@ -742,6 +748,7 @@ GET /api/sedimentations
 	  			{
 				  "id" : 1,
 				  "pointNo" : "ZQS1",
+				  "pointAlias" "250",
 				  "measurePointId" : 31,
 				  "mAreaId" : 4,
 				  "currentValue" : 121.1123,
@@ -834,6 +841,7 @@ response:
 	  			{
 				  "id" : 1,
 				  "pointNo" : "ZQS1",
+				  "pointAlias" "250",
 				  "measurePointId" : 31,
 				  "mAreaId" : 4,
 				  "currentNorthValue" : 121.1123,
@@ -928,6 +936,7 @@ GET /api/axialForces
 	  			{
 				  "id" : 1,
 				  "pointNo" : "ZQS1",
+				  "pointAlias" "250",
 				  "measurePointId" : 31,
 				  "mAreaId" : 4,
 				  "currentValue" : 121.1123,
@@ -1042,6 +1051,7 @@ GET /api/waterLevels
 	  			{
 				  "id" : 1,
 				  "pointNo" : "ZQS1",
+				  "pointAlias" "250",
 				  "measurePointId" : 31,
 				  "mAreaId" : 4,
 				  "currentValue" : 121.1123,
